@@ -95,7 +95,8 @@ Klucz prywatny trzymaj poza repozytorium. Wgrywanie: `firmware/narzedzia/wgraj_w
 ## Stan i znane ograniczenia
 
 - Program i płytka REV 1.2 działają w zbudowanym robocie.
-- **Obudowa humanoidalna jest sprawdzona tylko w modelu 3D.** Najpierw wydrukuj `probka_gniazda_ekranu.stl` i przymierz ekran.
+- Uchwyt `uchwyt_LD2420.stl` jest wydrukowany i ekrany do niego pasują (płytka ekranu o średnicy 37,88 mm, gniazdo 38,5 mm).
+- **Pozostałe części obudowy humanoidalnej są sprawdzone tylko w modelu 3D.** Moduły GC9A01 różnią się wymiarami, więc najpierw wydrukuj `probka_gniazda_ekranu.stl` i przymierz swój ekran.
 - W obudowie v4 gniazda ekranów mają 37,8 mm. Zmierzony moduł miał 37,88 mm, więc może wymagać podszlifowania.
 - Przed zamówieniem płytki porównaj obudowę PAM8302A (MSOP-8), raster nóżek LD2420 (2,54 mm) i bezpiecznika (5,1 mm) ze swoimi elementami.
 - Robot obsługuje radar LD2420. W obudowie humanoidalnej jest dla niego `uchwyt_LD2420.stl`. `uchwyt.stl`, płyta 3MF nr 6 i instrukcja dotyczą LD2450, którego program jeszcze nie obsługuje.
