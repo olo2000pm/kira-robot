@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Polski zegar slowami - przeniesiony z modulu glosowego radia (modul_etap3.ino, V5.25).
 #pragma once
 // model przekreca godzine ("dwudziesta trzynasta"). Puste, gdy NTP jeszcze nie zsynchronizowany.

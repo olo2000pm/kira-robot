@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Polaczenie z Gemini Live: ustawienia sesji, odbior dzwieku i tekstu, funkcje dostepne dla modelu.
 #pragma once
 #include <ArduinoJson.h>

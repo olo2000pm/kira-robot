@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026-2027 olo2000pm
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 # Wysyla polecenia do robota i czyta odpowiedzi (bez resetu plytki).
 # Uzycie: powershell -ExecutionPolicy Bypass -File port.ps1 COM13 "m 3|2;?|1"   -> polecenie|ile sekund czekac; kolejne po sredniku
 param([string]$Port = "COM13", [string]$Polecenia = "?|2")

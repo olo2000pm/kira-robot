@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Podglad aplikacji robota bez robota: serwuje strone z aplikacja.h i udaje odpowiedzi API.
 const http = require('http'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '../robot_kira/aplikacja.h'), 'utf8');

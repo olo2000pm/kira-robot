@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Strony WWW robota: ustawienia (siec "Kira-XXXX"), status i aktualizacja programu przez Wi-Fi.
 // Aktualizacja: http://kira.local/aktualizacja (w sieci domowej, po podaniu hasla) albo z sieci "Kira-XXXX".
 #pragma once

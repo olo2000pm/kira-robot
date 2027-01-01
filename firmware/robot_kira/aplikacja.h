@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Aplikacja robota (http://kira.local): glosnosc, uspienie, tekst do robota, mikrofon.
 // Mikrofon: przycisk wlacza nasluch W ROBOCIE (jak w aplikacji radia); dyktowanie do pola robi klawiatura telefonu.
 #pragma once

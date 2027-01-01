@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Klient WebSocket po TLS - przeniesiony bez zmian z modulu glosowego radia (modul_etap3.ino, V5.25).
 #pragma once
 // Minimalny klient WebSocket (RFC 6455) na WiFiClientSecure: reczny handshake (dziala - serwer odpowiada 101), ramki z maska,

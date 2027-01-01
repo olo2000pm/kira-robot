@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Piny plytki "Alexa" REV 1.2 (projekt: pcb/Alexa.kicad_pcb)
 #pragma once
 

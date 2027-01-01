@@ -1,4 +1,7 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026-2027 olo2000pm
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 # Podpisuje program robota i wgrywa go przez Wi-Fi (bez hasla).
 # Uzycie: wgraj_wifi.sh <klucz_prywatny.pem> <plik.bin> [adres]
 K="$1"; P="$2"; R="http://${3:-kira.local}"

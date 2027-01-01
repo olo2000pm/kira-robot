@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Przypomnienia: zapis w pamieci flash (dziala tez przy wylaczonej "Pamieci rozmow"), terminy, powtarzanie.
 // Model tylko przekazuje date, godzine i tresc; terminy liczy i sprawdza robot.
 #pragma once

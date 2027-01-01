@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026-2027 olo2000pm
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 # Tworzy robot_kira/zegar_obrazy.h (cyfry i nazwy dni/miesiecy, 4 bity na piksel). Kroj: Montserrat Bold, licencja SIL OFL 1.1.
 # Uzycie: python -I czcionka_zegara.py Montserrat-Bold.ttf robot_kira/zegar_obrazy.h
 import sys

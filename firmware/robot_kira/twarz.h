@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Twarz robota: dwoje oczu i usta na trzech ekranach GC9A01 (240x240).
 // Rysowanie proceduralne wiersz po wierszu; wysylane sa tylko wiersze, ktore sie zmienily.
 #pragma once

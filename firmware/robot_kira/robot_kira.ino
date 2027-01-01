@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // ROBOT KIRA - program glowny (plytka "Alexa" REV 1.2, ESP32-S3-DevKitC-1 N16R8)
 // "Hey Kira" albo przycisk -> rozmowa glosowa z Gemini Live; oczy i usta na trzech ekranach GC9A01.
 // Rdzen 0: Wi-Fi, mikrofon, rozmowa. Rdzen 1: twarz, odtwarzanie, slowo budzace.

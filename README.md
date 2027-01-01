@@ -99,8 +99,9 @@ Klucz prywatny trzymaj poza repozytorium. Wgrywanie: `firmware/narzedzia/wgraj_w
 - Przed zamówieniem płytki porównaj obudowę PAM8302A (MSOP-8), raster nóżek LD2420 (2,54 mm) i bezpiecznika (5,1 mm) ze swoimi elementami.
 - Robot obsługuje radar LD2420. W obudowie humanoidalnej jest dla niego `uchwyt_LD2420.stl`. `uchwyt.stl`, płyta 3MF nr 6 i instrukcja dotyczą LD2450, którego program jeszcze nie obsługuje.
 
-## Cudze składniki
+## Licencja
 
-- cyfry zegara: krój Montserrat Bold, licencja SIL OFL 1.1
-- ArduinoJson (MIT), Arduino ESP32 core i esp-sr (licencje Espressif i autorów)
-- certyfikaty główne Google Trust Services w `google_roots.h`
+- **Program** (`firmware`): [GPL-3.0-or-later](LICENSE) z wyjątkiem dla bibliotek Espressif.
+- **Płytka i obudowy** (`pcb`, `obudowa`): [CC BY-NC-SA 4.0](pcb/LICENSE). Możesz zbudować robota dla siebie i przerabiać projekt, ale nie w celach komercyjnych. W sprawie sprzedaży zapytaj autora.
+
+Szczegóły i cudze składniki: [LICENCJE.md](LICENCJE.md).

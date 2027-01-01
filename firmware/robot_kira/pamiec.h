@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Pamiec rozmow (jak w module glosowym radia V5): biezaca rozmowa + notatnik streszczen z ostatnich 30 dni.
 // Do pamieci flash (LittleFS, partycja "spiffs") trafia cokolwiek TYLKO przy wlaczonym przelaczniku w aplikacji.
 #pragma once

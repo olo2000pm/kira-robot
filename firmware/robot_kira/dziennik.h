@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Dziennik: port szeregowy + ostatnie 12 kB w pamieci (zdalny odczyt /log, tylko przy DIAGNOSTYKA 1)
 #pragma once
 #include <stdarg.h>

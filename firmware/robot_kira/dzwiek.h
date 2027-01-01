@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026-2027 olo2000pm
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Dodatkowe zezwolenie dla bibliotek Espressif: LICENCJE.md
 // Dzwiek robota: odtwarzanie (PCM5102A + PAM8302), mikrofon I2S i slowo budzace "Hey Kira" (esp-sr).
 #pragma once
 #include "ESP_I2S.h"
