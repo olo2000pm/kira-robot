@@ -1,0 +1,11 @@
+partdown 3
+part "Pleksa przyciemniana" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#3a434a"
+  made by laser
+  or made by machine
+  designation "Pleksa przyciemniana 125,6 x 79,6 x 3 mm, R11,8"
+  sketch plan on xz(47 mm) { outline = rect(125.6 mm, 79.6 mm, center: [0, 234 mm], corner: 11.8 mm) }
+  sheet = extrude(plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

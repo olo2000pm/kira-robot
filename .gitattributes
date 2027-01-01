@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.stl binary
+*.3mf binary
+*.solidcraft binary
+*.png binary
+*.pdf binary
+*.xlsx binary
+*.zip binary

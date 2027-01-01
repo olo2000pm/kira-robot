@@ -1,0 +1,25 @@
+partdown 3
+part "Ramię" {
+  material "ABS"
+  color "#f1ede4"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param side: count = 1 in -1..1 "Strona"
+  let s = side
+  // Ramię lekko odsunięte od tułowia, drukowane na plecach
+  sketch arm_plan on xz(-15 mm) {
+    outline = polygon([[s * 71 mm, 152 mm], [s * 77 mm, 158 mm], [s * 90 mm, 158 mm], [s * 98 mm, 150 mm], [s * 98 mm, 126 mm], [s * 94 mm, 114 mm], [s * 101 mm, 100 mm], [s * 104 mm, 74 mm], [s * 78 mm, 74 mm], [s * 76 mm, 100 mm], [s * 78 mm, 114 mm], [s * 71 mm, 126 mm]])
+  }
+  arm = extrude(arm_plan, 30 mm)
+  arm_rims = chamfer(edges(arm.front + arm.back, arm.sides), 3 mm)
+  // Śruby barku
+  sketch shoulder_plan on yz([-70 mm, 0, 86 mm][s + 1]) { screws = circle(d: 2.5 mm, center: [8 mm, 140 mm]) + circle(d: 2.5 mm, center: [-8 mm, 140 mm]) }
+  shoulder_pilots = cut(shoulder_plan, depth: 16 mm)
+  // Gniazdo na dłoń
+  sketch socket_plan on xy(87.5 mm) { opening = rect(14.5 mm, 20.5 mm, center: [s * 91 mm, 2 mm]) }
+  socket = cut(socket_plan, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  hand_screw = hole(arm.back, at: [s * 91 mm, 15 mm, 81 mm], d: 3.4 mm, depth: 4 mm, countersink_d: 6.4 mm)
+  frame print_bed = place(arm.back, at: [0, 0])
+}

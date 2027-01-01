@@ -1,0 +1,44 @@
+partdown 3
+part "Maska przednia" {
+  material "ABS"
+  color "#f1ede4"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param facet = 8 mm in 4..9 mm "Skos przedniej krawędzi"
+  param gap = 0.3 mm in 0.15..0.6 mm "Luz osadzenia w hełmie"
+  // Ośmiokątny zarys hełmu
+  sketch face_plan on xz(42 mm) { outline = polygon([[60 mm, 180 mm], [78 mm, 198 mm], [78 mm, 270 mm], [60 mm, 288 mm], [-60 mm, 288 mm], [-78 mm, 270 mm], [-78 mm, 198 mm], [-60 mm, 180 mm]]) }
+  face = extrude(face_plan, 10 mm)
+  // Skos 45 stopni drukuje się bez podpór
+  face_rim = chamfer(edges(face.front, face.sides), facet)
+  // Wybranie od tyłu, zostaje 5 mm przodu
+  sketch hollow_plan on xz(47 mm) { hollow = offset(polygon([[60 mm, 180 mm], [78 mm, 198 mm], [78 mm, 270 mm], [60 mm, 288 mm], [-60 mm, 288 mm], [-78 mm, 270 mm], [-78 mm, 198 mm], [-60 mm, 180 mm]]), -6 mm) }
+  hollow = cut(hollow_plan, depth: 6 mm)
+  // Kołnierz, który ustawia maskę w hełmie
+  sketch tongue_plan on xz(38 mm) { ring = offset(polygon([[60 mm, 180 mm], [78 mm, 198 mm], [78 mm, 270 mm], [60 mm, 288 mm], [-60 mm, 288 mm], [-78 mm, 270 mm], [-78 mm, 198 mm], [-60 mm, 180 mm]]), -2.5 mm - gap) - offset(polygon([[60 mm, 180 mm], [78 mm, 198 mm], [78 mm, 270 mm], [60 mm, 288 mm], [-60 mm, 288 mm], [-78 mm, 270 mm], [-78 mm, 198 mm], [-60 mm, 180 mm]]), -6 mm) }
+  tongue = extrude(tongue_plan, 5 mm)
+  // Kieszeń na przyciemnianą pleksę 125,6 x 79,6 x 3, wkładaną od tyłu
+  sketch pocket_plan on xz(50 mm) { pocket = rect(126.2 mm, 80.2 mm, center: [0, 234 mm], corner: 12 mm) }
+  plexi_pocket = cut(pocket_plan, depth: 4 mm)
+  // Okno wizjera
+  sketch window_plan on xz { window = rect(118 mm, 72 mm, center: [0, 234 mm], corner: 8 mm) }
+  window = cut(window_plan)
+  window_rim = chamfer(edges(face.front, window.walls), 1.4 mm)
+  // Słupki wchodzą 1,7 mm w uchwyt ekranów, żeby wystarczyły krótkie śruby M3x4
+  sketch post_plan on xz(40.8 mm) { posts = repeat(circle(d: 8 mm), at: grid(center: [0, 234 mm], count: [2, 2], step: [80 mm, 89 mm])) }
+  posts = extrude(post_plan, 6.7 mm)
+  sketch pilot_plan on xz(50.5 mm) { pilots = repeat(circle(d: 2.5 mm), at: grid(center: [0, 234 mm], count: [2, 2], step: [80 mm, 89 mm])) }
+  post_pilots = cut(pilot_plan, depth: 10.5 mm)
+  // Wsporniki, w które wchodzą śruby uszu: trzymają maskę i uszy naraz
+  sketch arm_plan on xz(1 mm) { arms = rect(9.2 mm, 22 mm, center: [70.6 mm, 234 mm]) + rect(9.2 mm, 22 mm, center: [-70.6 mm, 234 mm]) }
+  side_arms = extrude(arm_plan, 43 mm)
+  sketch arm_root_plan on xz(43 mm) { roots = rect(8 mm, 22 mm, center: [70 mm, 234 mm]) + rect(8 mm, 22 mm, center: [-70 mm, 234 mm]) }
+  arm_roots = extrude(arm_root_plan, 4.5 mm)
+  sketch ear_right on yz(76 mm) { pilot = circle(d: 2.5 mm, center: [-8 mm, 234 mm]) }
+  ear_pilot_r = cut(ear_right, depth: 11 mm)
+  sketch ear_left on yz(-65 mm) { pilot = circle(d: 2.5 mm, center: [-8 mm, 234 mm]) }
+  ear_pilot_l = cut(ear_left, depth: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(face.front, at: [0, 0])
+}

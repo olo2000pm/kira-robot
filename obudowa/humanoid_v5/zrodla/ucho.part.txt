@@ -1,0 +1,22 @@
+partdown 3
+part "Ucho" {
+  material "ABS"
+  color "#1b9c97"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param side: count = 1 in -1..1 "Strona"
+  param ear_d = 60 mm in 40..64 mm "Średnica"
+  let x0 = [-88 mm, 0, 78 mm][side + 1]
+  // Tarcza ucha
+  sketch disc_plan on yz(x0) { disc = move(turn(ngon(12, across: ear_d), 15 deg), by: [-8 mm, 234 mm]) }
+  disc = extrude(disc_plan, 10 mm)
+  rim = chamfer(edges(disc.near([side * 88 mm, -8 mm, 234 mm]), disc.sides), 5 mm)
+  // Rowek ozdobny
+  sketch groove_plan on yz([-86.4 mm, 0, 88 mm][side + 1]) { groove = circle(d: 40 mm, center: [-8 mm, 234 mm]) - circle(d: 34 mm, center: [-8 mm, 234 mm]) }
+  groove = cut(groove_plan, depth: 1.6 mm)
+  // Jedna śruba M3x16 trzyma ucho i maskę
+  screw_hole = hole(disc.near([side * 88 mm, -8 mm, 234 mm]), at: [side * 88 mm, -8 mm, 234 mm], d: 3.4 mm, counterbore_d: 6.8 mm, counterbore_depth: 5 mm)
+  frame print_bed = place(disc.near([side * 78 mm, 10 mm, 234 mm]), at: [side * 78 mm, -8 mm, 234 mm])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

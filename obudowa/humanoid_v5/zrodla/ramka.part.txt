@@ -1,0 +1,18 @@
+partdown 3
+part "Ramka głośnika" {
+  material "ABS"
+  color "#1b9c97"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param across = 84 mm in 82..86 mm "Szerokość"
+  // Turkusowa ramka, przykręcana od środka tymi samymi śrubami co głośnik
+  sketch ring_plan on xz(45 mm) {
+    outline = move(turn(ngon(8, across: across), 22.5 deg), by: [0, 116 mm]) - move(turn(ngon(8, across: 63 mm), 22.5 deg), by: [0, 116 mm])
+  }
+  ring = extrude(ring_plan, 5 mm)
+  ring_rim = chamfer(edges(ring.front, ring.sides), 2 mm)
+  pilots = hole(ring.back, at: [[26.16 mm, 45 mm, 142.16 mm], [-26.16 mm, 45 mm, 142.16 mm], [26.16 mm, 45 mm, 89.84 mm], [-26.16 mm, 45 mm, 89.84 mm]], d: 2.5 mm, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.back, at: [0, 0])
+}

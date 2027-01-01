@@ -1,0 +1,22 @@
+partdown 3
+part "Dłoń" {
+  material "ABS"
+  color "#1b9c97"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param side: count = 1 in -1..1 "Strona"
+  let s = side
+  // Dłoń z kciukiem, drukowana na plecach
+  sketch hand_plan on xz(-12 mm) {
+    outline = polygon([[s * 81 mm, 73.6 mm], [s * 101 mm, 73.6 mm], [s * 105 mm, 64 mm], [s * 104 mm, 48 mm], [s * 98 mm, 42 mm], [s * 91 mm, 42 mm], [s * 86.5 mm, 47 mm], [s * 86.5 mm, 57 mm], [s * 82.5 mm, 58 mm], [s * 81 mm, 50 mm], [s * 75 mm, 50 mm], [s * 74 mm, 58 mm], [s * 77 mm, 68 mm]])
+  }
+  hand = extrude(hand_plan, 24 mm)
+  hand_rims = chamfer(edges(hand.front + hand.back, hand.sides), 1.5 mm)
+  // Czop wchodzący w ramię
+  sketch stem_plan on xz(-12 mm) { stem = rect(14 mm, 15 mm, center: [s * 91 mm, 79.5 mm]) }
+  stem = extrude(stem_plan, 20 mm)
+  screw_pilot = hole(stem.back, at: [s * 91 mm, 12 mm, 81 mm], d: 2.5 mm, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(hand.back, at: [0, 0])
+}

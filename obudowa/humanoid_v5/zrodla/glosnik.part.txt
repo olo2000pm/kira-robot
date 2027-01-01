@@ -1,0 +1,14 @@
+partdown 3
+part "Głośnik Visaton FR7" {
+  mass 150 g
+  color "#26282a"
+  bought
+  designation "Visaton FR 7, 66 x 66 mm"
+  // rough: kształt kosza uproszczony, głębokość 28 mm
+  sketch flange_plan on xz(36 mm) { flange = rect(66 mm, 66 mm, center: [0, 116 mm], corner: 4 mm) - repeat(circle(d: 3.6 mm), at: ring(center: [0, 116 mm], d: 74 mm, count: 4, start: 45 deg)) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch cone_low on xz(10 mm) { c = circle(d: 40 mm, center: [0, 116 mm]) }
+  sketch cone_high on xz(36.5 mm) { c = circle(d: 60 mm, center: [0, 116 mm]) }
+  cone = loft([cone_low, cone_high])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

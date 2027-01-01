@@ -1,0 +1,20 @@
+partdown 3
+part "Ekran ust" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f4f8f"
+  bought
+  designation "GC9A01 1,28 cala, 7 pinów"
+  // zmierzone: średnica płytki 37,88 mm, wysokość 45,10 mm; rough: otwory i szkło
+  sketch board_plan on xz(41 mm) { board = circle(d: 37.88 mm) + rect(23 mm, 26.16 mm, center: [0, -13.08 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch holes_plan on xz { h = circle(d: 2.2 mm, center: [9.5 mm, -20.1 mm]) + circle(d: 2.2 mm, center: [-9.5 mm, -20.1 mm]) }
+  holes = cut(holes_plan)
+  sketch glass_plan on xz(42.6 mm) { glass = circle(d: 35.5 mm) }
+  glass = extrude(glass_plan, 1.8 mm)
+  color glass.end "#0b0f12"
+  color glass.sides "#0b0f12"
+  sketch image_plan on xz(44.4 mm) { image = stroke([-10 mm, 3 mm], arc([10 mm, 3 mm], through: [0, -5 mm]), width: 3.6 mm) }
+  image = extrude(image_plan, 0.1 mm)
+  color image.end "#35e0d6"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

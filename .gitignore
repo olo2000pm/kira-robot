@@ -1,0 +1,13 @@
+build/
+*.bin
+*.elf
+*.map
+*.pem
+*.key
+*klucz_podpisu*
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.bak
+.DS_Store
+Thumbs.db

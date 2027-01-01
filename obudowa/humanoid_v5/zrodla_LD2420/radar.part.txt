@@ -1,0 +1,11 @@
+partdown 3
+part "Radar LD2420" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f7d4f"
+  bought
+  designation "HLK-LD2420, 20 x 20 mm"
+  // rough: 20 x 20 mm i grubość 1,2 mm założone, kieszeń jak w v4
+  sketch plan on xz(40.5 mm) { outline = rect(20 mm, 20 mm, center: [45 mm, 209 mm]) }
+  board = extrude(plan, 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

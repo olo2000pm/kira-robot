@@ -1,0 +1,12 @@
+partdown 3
+part "Balast stalowy" {
+  material "1018 steel"
+  color "#9aa0a6"
+  bought
+  designation "Płaskownik stalowy 20 x 10 mm, długość 90 mm"
+  param side: count = 1 in -1..1 "Strona"
+  param inner: count = 0 in 0..1 "Wewnętrzny"
+  sketch plan on xy(3.1 mm) { bar = rect(20 mm, 90 mm, center: [side * [51.3 mm, 20.7 mm][inner], 8 mm]) }
+  bar = extrude(plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

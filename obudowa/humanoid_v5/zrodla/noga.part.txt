@@ -1,0 +1,18 @@
+partdown 3
+part "Noga" {
+  material "ABS"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param side: count = 1 in -1..1 "Strona"
+  let s = side
+  let leg = formula(c, w, d, is: polygon([[c - w, 1 mm - d + 6 mm], [c - w + 6 mm, 1 mm - d], [c + w - 6 mm, 1 mm - d], [c + w, 1 mm - d + 6 mm], [c + w, 1 mm + d - 6 mm], [c + w - 6 mm, 1 mm + d], [c - w + 6 mm, 1 mm + d], [c - w, 1 mm + d - 6 mm]]))
+  // Noga szersza przy stopie
+  sketch ankle on xy(22 mm) { outline = leg(s * 32 mm, 21 mm, 23 mm) }
+  sketch hip on xy(62 mm) { outline = leg(s * 28 mm, 18 mm, 20 mm) }
+  leg_body = loft([ankle, hip])
+  hip_pilots = hole(leg_body.top, at: [[s * 28 mm, 10 mm], [s * 28 mm, -10 mm]], d: 2.5 mm, depth: 14 mm)
+  foot_pilots = hole(leg_body.bottom, at: [[s * 36 mm, 12 mm], [s * 36 mm, -12 mm]], d: 2.5 mm, depth: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(leg_body.bottom, at: [0, 0])
+}

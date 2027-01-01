@@ -1,0 +1,41 @@
+partdown 3
+part "Klapa tylna" {
+  material "ABS"
+  color "#f1ede4"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  // Zarys taki sam jak tułów
+  sketch panel_plan on xz(-45 mm) { outline = polygon([[48 mm, 62 mm], [54 mm, 70 mm], [65 mm, 124 mm], [65 mm, 156 mm], [51 mm, 170 mm], [-51 mm, 170 mm], [-65 mm, 156 mm], [-65 mm, 124 mm], [-54 mm, 70 mm], [-48 mm, 62 mm]]) }
+  panel = extrude(panel_plan, 7 mm)
+  back_rim = chamfer(edges(panel.back, panel.sides), 5 mm)
+  // Wybranie od środka, pełny materiał zostaje pod śrubami i gniazdem USB-C
+  sketch hollow_plan on xz(-38 mm) {
+    hollow = offset(polygon([[48 mm, 62 mm], [54 mm, 70 mm], [65 mm, 124 mm], [65 mm, 156 mm], [51 mm, 170 mm], [-51 mm, 170 mm], [-65 mm, 156 mm], [-65 mm, 124 mm], [-54 mm, 70 mm], [-48 mm, 62 mm]]), -6 mm) - repeat(circle(d: 11.8 mm), at: [[53.5 mm, 153 mm], [-53.5 mm, 153 mm], [43.5 mm, 71.5 mm], [-43.5 mm, 71.5 mm]]) - rect(32 mm, 16 mm, center: [0, 78 mm])
+  }
+  hollow = cut(hollow_plan, depth: 4 mm)
+  // Śruby M3x16 z łbem stożkowym
+  cover_screws = hole(panel.back, at: [[53.5 mm, 45 mm, 153 mm], [-53.5 mm, 45 mm, 153 mm], [43.5 mm, 45 mm, 71.5 mm], [-43.5 mm, 45 mm, 71.5 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  // Dystanse płytki 90 x 66, otwory według projektu płytki REV 1.2
+  sketch standoff_plan on xz(-42.5 mm) { posts = repeat(circle(d: 7 mm), at: [[-3 mm, 121.5 mm], [41.5 mm, 155.5 mm], [-41.5 mm, 96.5 mm], [41.5 mm, 96.5 mm]]) }
+  standoffs = extrude(standoff_plan, 5.5 mm)
+  sketch standoff_pilot_plan on xz(-37 mm) { pilots = repeat(circle(d: 2.5 mm), at: [[-3 mm, 121.5 mm], [41.5 mm, 155.5 mm], [-41.5 mm, 96.5 mm], [41.5 mm, 96.5 mm]]) }
+  standoff_pilots = cut(standoff_pilot_plan, depth: 6.5 mm)
+  // Gniazdo USB-C jak w obudowie v4: kieszeń od środka, na zewnątrz tylko szczelina
+  sketch usb_pocket_plan on xz(-38 mm) { pocket = rect(20.6 mm, 7.6 mm, center: [0, 78 mm]) }
+  usb_pocket = cut(usb_pocket_plan, depth: 6 mm)
+  sketch usb_slot_plan on xz {
+    port = slot(from: [-2.9 mm, 78 mm], to: [2.9 mm, 78 mm], width: 4 mm)
+    screws = circle(d: 2.2 mm, center: [7.5 mm, 78 mm]) + circle(d: 2.2 mm, center: [-7.5 mm, 78 mm])
+  }
+  usb_slot = cut(usb_slot_plan)
+  // Wyłącznik M12 i przycisk
+  sketch control_plan on xz { switch = circle(d: 12.3 mm, center: [-28 mm, 78 mm])
+    button = circle(d: 7.2 mm, center: [28 mm, 78 mm]) }
+  controls = cut(control_plan)
+  // Szczeliny wentylacyjne za płytką
+  sketch vent_plan on xz { vents = repeat(slot(from: [0, 112 mm], to: [0, 140 mm], width: 3 mm), at: [[-28 mm, 0], [-20 mm, 0], [-12 mm, 0], [12 mm, 0], [20 mm, 0], [28 mm, 0]]) }
+  vents = cut(vent_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(panel.back, at: [0, 0])
+}

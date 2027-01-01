@@ -1,0 +1,16 @@
+partdown 3
+part "Podeszwa" {
+  material "ABS"
+  color "#f1ede4"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "TPU"
+  param side: count = 1 in -1..1 "Strona"
+  let s = side
+  let foot = formula(a, b, f, r, is: polygon([[s * a, f + 14 mm], [s * (a + 14 mm), f], [s * (b - 16 mm), f], [s * b, f + 16 mm], [s * b, r - 12 mm], [s * (b - 12 mm), r], [s * (a + 12 mm), r], [s * a, r - 12 mm]]))
+  // Zamyka balast w stopie
+  sketch sole_plan on xy { outline = foot(5 mm, 71 mm, -68 mm, 70 mm) }
+  sole = extrude(sole_plan, 3 mm)
+  screws = hole(sole.bottom, at: [[s * 22 mm, -44 mm, 0], [s * 50 mm, -44 mm, 0], [s * 22 mm, 60 mm, 0], [s * 50 mm, 60 mm, 0]], d: 3.4 mm, countersink_d: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(sole.top, at: [0, 0])
+}

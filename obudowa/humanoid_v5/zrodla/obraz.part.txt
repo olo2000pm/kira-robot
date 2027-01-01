@@ -1,0 +1,15 @@
+partdown 3
+part "Obraz oczu i ust (tylko podgląd)" {
+  mass 0.01 g
+  color "#35e0d6"
+  bought
+  designation ""
+  // why: pleksa w podglądzie jest nieprzezroczysta, więc świecący obraz ekranów jest narysowany na jej powierzchni
+  sketch image_plan on xz(50 mm) {
+    eye = slot(from: [35 mm, 246 mm], to: [35 mm, 256 mm], width: 16 mm)
+    smile = stroke([-10 mm, 221 mm], arc([10 mm, 221 mm], through: [0, 213 mm]), width: 3.6 mm)
+    all = eye + mirror(eye, across: y) + smile
+  }
+  image = extrude(image_plan, 0.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

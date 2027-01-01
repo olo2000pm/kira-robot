@@ -1,0 +1,27 @@
+partdown 3
+part "Stopa" {
+  material "ABS"
+  color "#1b9c97"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param side: count = 1 in -1..1 "Strona"
+  let s = side
+  let foot = formula(a, b, f, r, is: polygon([[s * a, f + 14 mm], [s * (a + 14 mm), f], [s * (b - 16 mm), f], [s * b, f + 16 mm], [s * b, r - 12 mm], [s * (b - 12 mm), r], [s * (a + 12 mm), r], [s * a, r - 12 mm]]))
+  // why: stopa sięga 70 mm do tyłu, bo z krótszą robot łatwo przewracał się na plecy
+  sketch sole_plan on xy(3 mm) { outline = foot(5 mm, 71 mm, -68 mm, 70 mm) }
+  foot_body = extrude(sole_plan, 19 mm)
+  top_rim = chamfer(edges(foot_body.top, foot_body.sides), 7 mm)
+  // Opadający nosek
+  sketch toe_plan on yz { toe = polygon([[-80 mm, 5.4 mm], [-30 mm, 22 mm], [-30 mm, 40 mm], [-80 mm, 40 mm]]) }
+  toe = cut(toe_plan)
+  // Dwie komory na płaskowniki stalowe 20 x 10 x 90 mm, między nimi żebro na śruby nogi
+  sketch ballast_plan on xy(13.3 mm) { bays = rect(20.6 mm, 91 mm, center: [s * 20.7 mm, 8 mm]) + rect(20.6 mm, 91 mm, center: [s * 51.3 mm, 8 mm]) }
+  ballast_bay = cut(ballast_plan, depth: 11 mm)
+  // Śruby M3x20 do nogi, w żebrze
+  leg_screws = hole(foot_body.bottom, at: [[s * 36 mm, 12 mm, 3 mm], [s * 36 mm, -12 mm, 3 mm]], d: 3.4 mm, counterbore_d: 6.5 mm, counterbore_depth: 8.5 mm)
+  // Otwory na śruby podeszwy
+  sole_pilots = hole(foot_body.bottom, at: [[s * 22 mm, -44 mm, 3 mm], [s * 50 mm, -44 mm, 3 mm], [s * 22 mm, 60 mm, 3 mm], [s * 50 mm, 60 mm, 3 mm]], d: 2.5 mm, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot_body.bottom, at: [0, 0])
+}

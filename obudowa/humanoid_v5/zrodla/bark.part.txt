@@ -1,0 +1,18 @@
+partdown 3
+part "Bark" {
+  material "ABS"
+  color "#1b9c97"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param side: count = 1 in -1..1 "Strona"
+  let x0 = [-71 mm, 0, 65 mm][side + 1]
+  // Dystans między tułowiem a ramieniem
+  sketch disc_plan on yz(x0) {
+    disc = circle(d: 28 mm, center: [0, 140 mm])
+    screws = circle(d: 3.4 mm, center: [8 mm, 140 mm]) + circle(d: 3.4 mm, center: [-8 mm, 140 mm])
+    outline = disc - screws
+  }
+  disc = extrude(disc_plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.start, at: [0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Gniazdo USB-C" {
+  mass 4 g
+  color "#8f959b"
+  bought
+  designation "JRC-C009, gniazdo USB-C na panel"
+  sketch plate_plan on xz(-44 mm) { plate = rect(20 mm, 7 mm, center: [0, 78 mm]) }
+  plate = extrude(plate_plan, 1.6 mm)
+  sketch body_plan on xz(-42.6 mm) { body = rect(9 mm, 5 mm, center: [0, 78 mm]) }
+  body = extrude(body_plan, 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

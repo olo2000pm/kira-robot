@@ -1,0 +1,14 @@
+partdown 3
+part "Przycisk chwilowy" {
+  mass 5 g
+  color "#b8443a"
+  bought
+  designation "Przycisk chwilowy M7 NO"
+  sketch head_plan on xz(-50 mm) { cap = circle(d: 6 mm, center: [28 mm, 78 mm]) }
+  cap = extrude(head_plan, 6 mm)
+  sketch nut_plan on xz(-47 mm) { nut = circle(d: 10 mm, center: [28 mm, 78 mm]) }
+  nut = extrude(nut_plan, 2 mm)
+  sketch body_plan on xz(-45.5 mm) { body = circle(d: 6.8 mm, center: [28 mm, 78 mm]) }
+  body = extrude(body_plan, 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

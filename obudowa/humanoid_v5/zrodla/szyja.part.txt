@@ -1,0 +1,17 @@
+partdown 3
+part "Szyja" {
+  material "ABS"
+  color "#1b9c97"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Krótka szyja, skręca głowę z tułowiem
+  sketch neck_plan on xy(170 mm) {
+    outline = polygon([[-18 mm, -21 mm], [18 mm, -21 mm], [27 mm, -12 mm], [27 mm, 12 mm], [18 mm, 21 mm], [-18 mm, 21 mm], [-27 mm, 12 mm], [-27 mm, -12 mm]])
+    wires = turn(ngon(8, across: 26 mm), 22.5 deg)
+    neck = outline - wires
+  }
+  neck = extrude(neck_plan, 10 mm)
+  screws = hole(neck.top, at: grid(center: [0, 0], count: [2, 2], step: [40 mm, 28 mm]), d: 3.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(neck.bottom, at: [0, 0])
+}

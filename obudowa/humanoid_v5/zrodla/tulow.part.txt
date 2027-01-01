@@ -1,0 +1,61 @@
+partdown 3
+part "Tułów" {
+  material "ABS"
+  color "#f1ede4"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param wall = 2.5 mm in 2..4 mm "Grubość ścianki"
+  param facet = 10 mm in 4..10 mm "Skos przedniej krawędzi"
+  param grille_d = 4.2 mm in 3..5 mm "Otwory głośnika"
+  // Zarys: szerokie barki, wąska talia. Drukowany przodem do stołu
+  sketch body_plan on xz(-38 mm) { outline = polygon([[48 mm, 62 mm], [54 mm, 70 mm], [65 mm, 124 mm], [65 mm, 156 mm], [51 mm, 170 mm], [-51 mm, 170 mm], [-65 mm, 156 mm], [-65 mm, 124 mm], [-54 mm, 70 mm], [-48 mm, 62 mm]]) }
+  body = extrude(body_plan, 83 mm)
+  front_rim = chamfer(edges(body.front, body.sides), facet)
+  hollow = shell(open: body.back, wall: wall)
+  // Podkładka głośnika Visaton FR7 z miejscem na membranę
+  sketch pad_plan on xz(38 mm) { pad = rect(72 mm, 72 mm, center: [0, 116 mm]) - circle(d: 61 mm, center: [0, 116 mm]) }
+  speaker_pad = extrude(pad_plan, 5 mm)
+  // Kratka głośnika
+  sketch grille_plan on xz(46 mm) { holes = repeat(circle(d: grille_d), at: spread(circle(d: 60 mm, center: [0, 116 mm]), step: 6.4 mm, margin: 2.6 mm, center: [0, 116 mm], stagger: true)) }
+  grille = cut(grille_plan, depth: 5 mm)
+  sketch speaker_screw_plan on xz(46 mm) { holes = repeat(circle(d: 3.4 mm), at: ring(center: [0, 116 mm], d: 74 mm, count: 4, start: 45 deg)) }
+  speaker_screws = cut(speaker_screw_plan, depth: 9 mm)
+  // Mocna podłoga nad nogami i mocny strop pod szyją
+  sketch floor_plan on yz(-46 mm) { floor = polygon([[-34.5 mm, 64 mm], [38 mm, 64 mm], [38 mm, 68 mm], [-30.5 mm, 68 mm]]) }
+  floor_pad = extrude(floor_plan, 92 mm)
+  sketch roof_plan on yz(-30 mm) { roof = polygon([[-34 mm, 168.5 mm], [38 mm, 168.5 mm], [38 mm, 160.5 mm], [-26 mm, 160.5 mm]]) }
+  roof_pad = extrude(roof_plan, 60 mm)
+  // Słupki na śruby tylnej klapy
+  sketch column_plan on xz(-38 mm) {
+    top = polygon([[48 mm, 149 mm], [63.5 mm, 149 mm], [63.5 mm, 155 mm], [61.5 mm, 157 mm], [48 mm, 157 mm]])
+    low = polygon([[38.5 mm, 67.8 mm], [51 mm, 67.8 mm], [53 mm, 70 mm], [53.5 mm, 77 mm], [38.5 mm, 77 mm]])
+    all = top + low + mirror(top, across: y) + mirror(low, across: y)
+  }
+  columns = extrude(column_plan, 71 mm)
+  // Skośny początek słupków, żeby drukowały się bez podpór
+  sketch top_ramp_plan on xy(157.2 mm) { a = polygon([[60.3 mm, -34 mm], [47 mm, -34 mm], [47 mm, -20.7 mm]])
+    both = a + mirror(a, across: y) }
+  top_ramps = cut(top_ramp_plan, depth: 11 mm)
+  sketch low_ramp_plan on xy(78 mm) { a = polygon([[51.5 mm, -34 mm], [38 mm, -34 mm], [38 mm, -20.5 mm]])
+    both = a + mirror(a, across: y) }
+  low_ramps = cut(low_ramp_plan, depth: 10.3 mm)
+  sketch column_pilot_plan on xz(-26 mm) { pilots = repeat(circle(d: 2.5 mm), at: [[53.5 mm, 153 mm], [-53.5 mm, 153 mm], [43.5 mm, 71.5 mm], [-43.5 mm, 71.5 mm]]) }
+  column_pilots = cut(column_pilot_plan, depth: 13 mm)
+  // Wzmocnienie ścianek pod ramiona
+  sketch shoulder_pad_plan on xz(-14 mm) { pads = rect(3.5 mm, 20 mm, center: [61.25 mm, 139 mm]) + rect(3.5 mm, 20 mm, center: [-61.25 mm, 139 mm]) }
+  shoulder_pads = extrude(shoulder_pad_plan, 47 mm)
+  sketch shoulder_plan on yz { screws = circle(d: 3.4 mm, center: [8 mm, 140 mm]) + circle(d: 3.4 mm, center: [-8 mm, 140 mm]) }
+  shoulder_holes = cut(shoulder_plan)
+  // Szyja: przewody i cztery śruby
+  sketch neck_plan on xy(171 mm) {
+    wires = turn(ngon(8, across: 26 mm), 22.5 deg)
+    screws = repeat(circle(d: 2.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [40 mm, 28 mm]))
+  }
+  neck_holes = cut(neck_plan, depth: 12 mm)
+  // Śruby nóg
+  sketch hip_plan on xy(69 mm) { screws = repeat(circle(d: 3.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [56 mm, 20 mm])) }
+  hip_holes = cut(hip_plan, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "Uchwyt ekranów i radaru" {
+  material "ABS"
+  color "#d8d4ca"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  let eyes = [[-35 mm, 251 mm], [35 mm, 251 mm], [0, 218 mm]]
+  // Płyta z trzema ekranami w układzie z obudowy v4
+  sketch plate_plan on xz(39.5 mm) { plate = rect(124 mm, 82 mm, center: [0, 234 mm], corner: 4 mm) + rect(96 mm, 95 mm, center: [0, 234 mm], corner: 4 mm) + rect(20 mm, 20 mm, center: [56.3 mm, 205.5 mm], corner: 2 mm) }
+  plate = extrude(plate_plan, 3 mm)
+  // Rant dociska pleksę i zatrzymuje światło, przerwa pod złączem ust
+  sketch rim_plan on xz(42 mm) {
+    rim = rect(124 mm, 79 mm, center: [0, 234 mm], corner: 11 mm) - rect(119 mm, 73.5 mm, center: [0, 234 mm], corner: 8 mm) - rect(26 mm, 20 mm, center: [0, 196 mm]) - rect(45 mm, 16 mm, center: [41.3 mm, 205 mm])
+  }
+  rim = extrude(rim_plan, 4.9 mm)
+  // Kieszenie modułów GC9A01: płytka zmierzona, średnica 37,88 mm, wysokość 45,10 mm; luz ok. 0,3 mm na stronę
+  sketch pocket_plan on xz(42.5 mm) { pockets = repeat(circle(d: 38.5 mm) + rect(24.6 mm, 28 mm, center: [0, -14 mm]), at: eyes) }
+  pockets = cut(pocket_plan, depth: 1.5 mm)
+  // Otwory modułów co 19 mm (zmierzone), 20,1 mm pod środkiem ekranu (odczytane ze zdjęcia próbki), podłużne w pionie
+  sketch through_plan on xz {
+    relief = repeat(circle(d: 30 mm), at: eyes)
+    plugs = repeat(rect(23.8 mm, 6.7 mm, center: [0, -25.65 mm]), at: eyes)
+    holes = repeat(slot(from: [9.5 mm, -19.3 mm], to: [9.5 mm, -20.2 mm], width: 2.8 mm) + slot(from: [-9.5 mm, -19.3 mm], to: [-9.5 mm, -20.2 mm], width: 2.8 mm), at: eyes)
+    posts = repeat(circle(d: 3.2 mm), at: grid(center: [0, 234 mm], count: [2, 2], step: [80 mm, 89 mm]))
+    radar_back = rect(40.6 mm, 11.6 mm, center: [41.3 mm, 205 mm])
+  }
+  openings = cut(through_plan)
+  // Słupki maski wchodzą w uchwyt, pod łbem zostaje 1,2 mm, więc śruba M3x4 łapie 2,7 mm plastiku
+  sketch seat_plan on xz(42.5 mm) { seats = repeat(circle(d: 8.8 mm), at: grid(center: [0, 234 mm], count: [2, 2], step: [80 mm, 89 mm])) }
+  screw_seats = cut(seat_plan, depth: 1.8 mm)
+  // Gniazdo radaru 44 x 15 mm, dłuższym bokiem poziomo; półka 0,9 mm trzyma krawędź płytki
+  sketch radar_plan on xz(42.5 mm) { radar = rect(44.6 mm, 15.6 mm, center: [41.3 mm, 205 mm]) }
+  radar_pocket = cut(radar_plan, depth: 2.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.back, at: [0, 0])
+}

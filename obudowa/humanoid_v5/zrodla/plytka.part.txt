@@ -1,0 +1,19 @@
+partdown 3
+part "Płytka REV 1.2" {
+  mass 60 g
+  color "#1e5c3a"
+  bought
+  designation "PCB Alexa REV 1.2, 90 x 66 mm"
+  sketch plan on xz(-37 mm) { outline = rect(90 mm, 66 mm, center: [0, 126 mm]) - repeat(circle(d: 3.2 mm), at: [[-3 mm, 121.5 mm], [41.5 mm, 155.5 mm], [-41.5 mm, 96.5 mm], [41.5 mm, 96.5 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  // rough: bryły zastępcze modułu ESP32 i złączy
+  sketch devkit_plan on xz(-26 mm) { devkit = rect(60 mm, 28 mm, center: [-14 mm, 141 mm]) }
+  sketch pins_plan on xz(-35.5 mm) { pins = rect(50 mm, 2.5 mm, center: [-14 mm, 153.5 mm]) + rect(50 mm, 2.5 mm, center: [-14 mm, 128.5 mm]) }
+  pins = extrude(pins_plan, 10 mm)
+  devkit = extrude(devkit_plan, 1.6 mm)
+  sketch chip_plan on xz(-24.5 mm) { chip = rect(25 mm, 18 mm, center: [-1 mm, 141 mm]) }
+  chip = extrude(chip_plan, 3 mm)
+  sketch plug_plan on xz(-35.5 mm) { plugs = repeat(rect(19.9 mm, 5.8 mm), at: [[-27 mm, 101 mm], [-4 mm, 101 mm], [19 mm, 101 mm]]) + rect(17.4 mm, 5.8 mm, center: [31 mm, 114 mm]) + circle(d: 8 mm, center: [-14 mm, 113 mm]) + circle(d: 8 mm, center: [-24 mm, 113 mm]) }
+  plugs = extrude(plug_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

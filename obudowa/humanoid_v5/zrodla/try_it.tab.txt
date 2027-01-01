@@ -1,0 +1,553 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "desk",
+ "scaleProp": false,
+ "props": {
+  "tloL": {
+   "on": "pleksa",
+   "at": [
+    "oko_l.xmin + oko_l.xsize / 2",
+    "pleksa.ymin - 0.4 mm",
+    "oko_l.zmax - 18.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "30 mm",
+      "0.4 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#3a434a",
+     "ghost": true
+    }
+   ]
+  },
+  "tloP": {
+   "on": "pleksa",
+   "at": [
+    "oko_p.xmin + oko_p.xsize / 2",
+    "pleksa.ymin - 0.4 mm",
+    "oko_p.zmax - 18.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "30 mm",
+      "0.4 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#3a434a",
+     "ghost": true
+    }
+   ]
+  },
+  "tloU": {
+   "on": "pleksa",
+   "at": [
+    "0 mm",
+    "pleksa.ymin - 0.4 mm",
+    "217 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "28 mm",
+      "0.4 mm",
+      "16 mm"
+     ],
+     "color": "#3a434a",
+     "ghost": true
+    }
+   ]
+  },
+  "okoL": {
+   "on": "pleksa",
+   "at": [
+    "oko_l.xmin + oko_l.xsize / 2",
+    "pleksa.ymin - 0.8 mm",
+    "oko_l.zmax - 18.5 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "30 mm",
+      "0.8 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#48e4da",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "15 mm",
+      "0.8 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#0d3b44",
+     "finish": "glow",
+     "ghost": true,
+     "at": [
+      0,
+      "-0.5 mm",
+      0
+     ]
+    },
+    {
+     "cylinder": [
+      "5 mm",
+      "0.8 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#ffffff",
+     "finish": "glow",
+     "ghost": true,
+     "at": [
+      "3.5 mm",
+      "-1 mm",
+      "4 mm"
+     ]
+    }
+   ]
+  },
+  "okoP": {
+   "on": "pleksa",
+   "at": [
+    "oko_p.xmin + oko_p.xsize / 2",
+    "pleksa.ymin - 0.8 mm",
+    "oko_p.zmax - 18.5 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "30 mm",
+      "0.8 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#48e4da",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "15 mm",
+      "0.8 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#0d3b44",
+     "finish": "glow",
+     "ghost": true,
+     "at": [
+      0,
+      "-0.5 mm",
+      0
+     ]
+    },
+    {
+     "cylinder": [
+      "5 mm",
+      "0.8 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#ffffff",
+     "finish": "glow",
+     "ghost": true,
+     "at": [
+      "3.5 mm",
+      "-1 mm",
+      "4 mm"
+     ]
+    }
+   ]
+  },
+  "usmiech": {
+   "on": "pleksa",
+   "at": [
+    "usta.xmin + usta.xsize / 2",
+    "pleksa.ymin - 0.8 mm",
+    "usta.zmax - 18.5 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-11 mm",
+       0,
+       "3 mm"
+      ],
+      [
+       "-6 mm",
+       0,
+       "-3 mm"
+      ],
+      [
+       0,
+       0,
+       "-5 mm"
+      ],
+      [
+       "6 mm",
+       0,
+       "-3 mm"
+      ],
+      [
+       "11 mm",
+       0,
+       "3 mm"
+      ]
+     ],
+     "d": "3.5 mm",
+     "color": "#48e4da",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "200 mm",
+    "-50 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-30 deg"
+   ]
+  },
+  "book": {
+   "model": "book",
+   "at": [
+    "260 mm",
+    "170 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "12 deg"
+   ]
+  },
+  "plant": {
+   "model": "plant",
+   "at": [
+    "-210 mm",
+    "210 mm",
+    0
+   ]
+  }
+ },
+ "grips": {
+  "design": [
+   {
+    "kind": "palm",
+    "at": [
+     "ucho_p.xmax",
+     "-8 mm",
+     "234 mm"
+    ],
+    "from": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "palm",
+    "at": [
+     "ucho_l.xmin",
+     "-8 mm",
+     "234 mm"
+    ],
+    "from": [
+     -1,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "16 deg",
+   "9 deg"
+  ],
+  "at": [
+   "-15 mm",
+   0,
+   "145 mm"
+  ],
+  "span": "660 mm"
+ },
+ "scenes": [
+  {
+   "title": "Kira się budzi",
+   "duration": "7 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "all.zsize <= 330 mm",
+    "pleksa.xsize >= 100 mm"
+   ],
+   "actors": {
+    "kot": {
+     "model": "kitten",
+     "at": [
+      "-440 mm",
+      "-90 mm",
+      0
+     ],
+     "facing": 0
+    }
+   },
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "1.6 s",
+     "actor": "kot",
+     "to": [
+      "-235 mm",
+      "-95 mm",
+      0
+     ],
+     "facing": "10 deg",
+     "look": "helm",
+     "button": "Podejdź do Kiry"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.5 s",
+     "change": "okoL",
+     "opacity": 1
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.5 s",
+     "change": "okoP",
+     "opacity": 1
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.5 s",
+     "change": "usmiech",
+     "opacity": 1
+    },
+    {
+     "t": "3 s",
+     "for": "0.12 s",
+     "change": "okoL",
+     "scale": [
+      1,
+      1,
+      0.08
+     ]
+    },
+    {
+     "t": "3.18 s",
+     "for": "0.14 s",
+     "change": "okoL",
+     "scale": 1
+    },
+    {
+     "t": "3 s",
+     "for": "0.12 s",
+     "change": "okoP",
+     "scale": [
+      1,
+      1,
+      0.08
+     ]
+    },
+    {
+     "t": "3.18 s",
+     "for": "0.14 s",
+     "change": "okoP",
+     "scale": 1
+    },
+    {
+     "t": "5 s",
+     "for": "0.12 s",
+     "change": "okoL",
+     "scale": [
+      1,
+      1,
+      0.08
+     ]
+    },
+    {
+     "t": "5.18 s",
+     "for": "0.14 s",
+     "change": "okoL",
+     "scale": 1
+    },
+    {
+     "t": "5 s",
+     "for": "0.12 s",
+     "change": "okoP",
+     "scale": [
+      1,
+      1,
+      0.08
+     ]
+    },
+    {
+     "t": "5.18 s",
+     "for": "0.14 s",
+     "change": "okoP",
+     "scale": 1
+    },
+    {
+     "t": "3.4 s",
+     "for": "0.25 s",
+     "change": "usmiech",
+     "scale": [
+      1,
+      1,
+      1.7
+     ]
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.25 s",
+     "change": "usmiech",
+     "scale": [
+      1,
+      1,
+      0.6
+     ]
+    },
+    {
+     "t": "4 s",
+     "for": "0.25 s",
+     "change": "usmiech",
+     "scale": [
+      1,
+      1,
+      1.6
+     ]
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.3 s",
+     "change": "usmiech",
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "title": "Potrąć robota",
+   "result": "simulated",
+   "duration": "2.5 s",
+   "expect": [
+    "design may tip"
+   ],
+   "camera": {
+    "from": [
+     "40 deg",
+     "10 deg"
+    ],
+    "at": [
+     0,
+     "70 mm",
+     "130 mm"
+    ],
+    "span": "760 mm"
+   },
+   "inputs": [
+    "all.zsize <= 330 mm"
+   ],
+   "props": {
+    "okoL": {
+     "opacity": 1
+    },
+    "okoP": {
+     "opacity": 1
+    },
+    "usmiech": {
+     "opacity": 1
+    }
+   },
+   "sliders": [
+    {
+     "name": "Siła jak ciężar",
+     "id": "f",
+     "range": [
+      "50 g",
+      "600 g"
+     ],
+     "value": "400 g",
+     "step": "10 g",
+     "shownAs": "mass (g)",
+     "on": "helm"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Przechył",
+     "tilt": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "push": [
+      "design",
+      0,
+      "all.ymin + 12 mm",
+      "helm.zmax - 15 mm"
+     ],
+     "force": [
+      0,
+      "f * gravity",
+      0
+     ],
+     "hand": false,
+     "button": "Popchnij w głowę",
+     "restarts": true
+    }
+   ]
+  }
+ ]
+}

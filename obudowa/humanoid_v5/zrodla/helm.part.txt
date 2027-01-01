@@ -1,0 +1,32 @@
+partdown 3
+part "Hełm" {
+  material "ABS"
+  color "#f1ede4"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param wall = 2.5 mm in 2..4 mm "Grubość ścianki"
+  param facet = 14 mm in 6..16 mm "Skos tylnej krawędzi"
+  param mic_d = 2 mm in 1..4 mm "Otwór mikrofonu"
+  // Skorupa głowy, otwarta z przodu, drukowana na tylnej ściance
+  sketch shell_plan on xz(-44 mm) { outline = polygon([[60 mm, 180 mm], [78 mm, 198 mm], [78 mm, 270 mm], [60 mm, 288 mm], [-60 mm, 288 mm], [-78 mm, 270 mm], [-78 mm, 198 mm], [-60 mm, 180 mm]]) }
+  helmet = extrude(shell_plan, 86 mm)
+  back_rim = chamfer(edges(helmet.back, helmet.sides), facet)
+  hollow = shell(open: helmet.front, wall: wall)
+  // Pogrubiona podłoga pod śruby szyi
+  sketch floor_plan on yz(-30 mm) { pad = polygon([[-37 mm, 181 mm], [28.5 mm, 181 mm], [24.5 mm, 185 mm], [-37 mm, 185 mm]]) }
+  floor_pad = extrude(floor_plan, 60 mm)
+  // Przejście przewodów i śruby szyi
+  sketch neck_plan on xy(186 mm) {
+    wires = turn(ngon(8, across: 26 mm), 22.5 deg)
+    screws = repeat(circle(d: 3.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [40 mm, 28 mm]))
+  }
+  neck_holes = cut(neck_plan, depth: 7 mm)
+  // Śruby uszu
+  sketch ear_plan on yz { screw = circle(d: 3.4 mm, center: [-8 mm, 234 mm]) }
+  ear_holes = cut(ear_plan)
+  // Mikrofon wklejony od środka pod szczytem głowy
+  mic_hole = hole(helmet.top, at: [-30 mm, -10 mm], d: mic_d, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(helmet.back, at: [0, 0])
+}

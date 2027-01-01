@@ -1,0 +1,14 @@
+partdown 3
+part "Wyłącznik M12" {
+  mass 12 g
+  color "#c9ccd0"
+  bought
+  designation "Przełącznik metalowy M12"
+  sketch head_plan on xz(-48 mm) { head = circle(d: 13.8 mm, center: [-28 mm, 78 mm]) }
+  head = extrude(head_plan, 3 mm)
+  sketch body_plan on xz(-45.5 mm) { body = circle(d: 11.8 mm, center: [-28 mm, 78 mm]) }
+  body = extrude(body_plan, 26.5 mm)
+  sketch nut_plan on xz(-42 mm) { nut = circle(d: 15 mm, center: [-28 mm, 78 mm]) }
+  nut = extrude(nut_plan, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
