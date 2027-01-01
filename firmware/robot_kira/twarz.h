@@ -303,6 +303,33 @@ static void zegarWiersz(uint16_t* w, int y, int e) {
   }
 }
 
+// ---------------------------------------------------------------- adres aplikacji: kod QR na lewym oku, prawe oko na niego patrzy, cyfry na ustach (wypelnia adres.h)
+volatile uint32_t gAdresDo = 0;                      // do kiedy pokazywac (0 = nie)
+static uint32_t sQr[31]; static volatile int sQrN = 0; static char sAdr[2][10];
+static bool sAdrWid = false;
+static void adresWiersz(uint16_t* w, int y, int e) {
+  if (e == 1) {
+    kolo(w, y, 120, 120, 119, K(255, 255, 255));
+    const int n = sQrN, k = 5, o = 120 - n * k / 2, r = y - o;
+    if (r >= 0 && r < n * k) for (int x = 0; x < n * k; x++) if (sQr[r / k] >> (x / k) & 1) w[o + x] = 0;
+  } else if (e == 2) { static const Poza P = { 0.05f, 0, 0, -36, 0, 44, 0, 0, 0, 0, 0, 0 }; okoWiersz(y, P, 0, true); }
+  else for (int i = 0; i < 2; i++) {                 // cyfry z zegara pomniejszone dwa razy
+    const int y0 = i ? 126 : 85, r = y - y0; if (r < 0 || r >= 29) continue;
+    int sz = 0; for (const char* c = sAdr[i]; *c; c++) sz += *c == '.' ? 11 : 28;
+    int x0 = 120 - sz / 2;
+    for (const char* c = sAdr[i]; *c; c++) {
+      if (*c == '.') { kolo(w, y, x0 + 5, y0 + 25, 3, K(70, 170, 255)); x0 += 11; continue; }
+      const ZObraz& g = Z_DZIEN[*c - '0']; const int lb = (g.w + 1) / 2;
+      for (int x = 0; x < 28; x++) {
+        int s = 0;
+        for (int dy = 0; dy < 2; dy++) for (int dx = 0; dx < 2; dx++) { const int a = 2 * x + dx, b = 2 * r + dy; if (a < g.w && b < g.h) { const uint8_t v = g.d[b * lb + a / 2]; s += a & 1 ? v & 15 : v >> 4; } }
+        if (s && x0 + x >= 0 && x0 + x < EKR) w[x0 + x] = miks(w[x0 + x], K(70, 170, 255), s / 60.0f);
+      }
+      x0 += 28;
+    }
+  }
+}
+
 static float sSerce = 0;                             // > 0: zamiast oczu serca o tym promieniu
 static void rysujEkran(int e, const Poza& p, float mrug, const Luk* okoLuk, const Luk& usta, bool czarny = false, int yOd = 0, int yDo = EKR) {   // wiersze yOd..yDo-1
   uint32_t* hs = sHash[e == 4 ? 2 : e == 2 ? 1 : 0];
@@ -316,7 +343,7 @@ static void rysujEkran(int e, const Poza& p, float mrug, const Luk* okoLuk, cons
     memset(sW, 0, sizeof(sW));
     const Luk* L = e == 4 ? &usta : okoLuk;
     if (e == 4 && !czarny && p.rum > 0.02f) rumienceWiersz(sW, y, p.rum);
-    if (czarny) zegarWiersz(sW, y, e);
+    if (czarny) { if (sAdrWid) adresWiersz(sW, y, e); else zegarWiersz(sW, y, e); }
     else if (e != 4 && sSerce > 0) serceWiersz(sW, y, sSerce);
     else if (L) {
       if (y >= L->ymin - 9 && y <= L->ymax + 9) {
@@ -392,8 +419,10 @@ static void twarzTask(void*) {
     if (jakoLuk || oczko) lukLicz(lo, 120, 120, 72, lukSen ? 44 : -64, lukSen ? 7 : 11);
     // klatke rysujemy tylko wtedy, gdy cos sie zmienilo
     static float ko[11], ku[5]; static bool razem = true, bylCzarny = false;
-    if (m == M_CZARNY) {
-      if (zegarCzas()) wszystko = true;
+    bool adres = false; { const uint32_t ad = gAdresDo; adres = ad && (int32_t)(ad - t0) > 0; }
+    if (adres != sAdrWid) { sAdrWid = adres; wszystko = true; }
+    if (m == M_CZARNY || adres) {
+      if (!adres && zegarCzas()) wszystko = true;
       const int od = bylCzarny && !wszystko ? odsw : 0, dok = bylCzarny && !wszystko ? odsw + ileOdsw : EKR;
       bylCzarny = true; wszystko = false;
       for (int e : { 1, 2, 4 }) rysujEkran(e, sP, 0, nullptr, lu, true, od, dok);

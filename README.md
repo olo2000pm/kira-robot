@@ -12,6 +12,7 @@ Mały robot z dwojgiem animowanych oczu i ustami na trzech okrągłych ekranach.
 - przypomnienia, długie opowieści, wołanie domowników, zegar na ekranach po uśpieniu
 - radar obecności: robot zasypia, gdy nikogo nie ma
 - dwie zapamiętane sieci Wi-Fi, aplikacja pod adresem `http://kira.local`
+- adres aplikacji i kod QR na ekranach: po prośbie „pokaż swój adres” albo po dwóch szybkich naciśnięciach przycisku (przydaje się na hotspocie i w telefonach, które nie otwierają `kira.local`)
 - aktualizacja przez Wi-Fi
 
 ![Miny](docs/miny.png)
@@ -20,7 +21,7 @@ Mały robot z dwojgiem animowanych oczu i ustami na trzech okrągłych ekranach.
 
 | Folder | Co w nim jest |
 |---|---|
-| `firmware/robot_kira` | program (Arduino, ESP32-S3), wersja 0.9.33 |
+| `firmware/robot_kira` | program (Arduino, ESP32-S3), wersja 0.9.37 |
 | `firmware/model_hey_kira` | model słowa budzącego „Hey Kira” (Espressif) |
 | `firmware/narzedzia` | podgląd aplikacji bez robota, obsługa portu szeregowego, wgrywanie przez Wi-Fi |
 | `pcb` | płytka „Alexa” REV 1.2 w KiCad 8, 2 warstwy, 90 × 66 mm |

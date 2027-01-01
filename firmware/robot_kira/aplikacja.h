@@ -75,7 +75,7 @@ async function api(p,d){const r=await fetch(p,{method:'POST',headers:{'X-Kira':'
 async function odswiez(){try{const r=await fetch('/stan',{cache:'no-store',signal:AbortSignal.timeout(4000)});const j=await r.json();s=j.stan;spi=j.spi;
 document.body.className=spi?'spi':'';if(Date.now()>komDo)$('stan').textContent=j.blad&&(s==4||s==0)?j.blad:N[s];
 $('mik').textContent=M[s];$('mik').className=s>=1&&s<=3?'trwa':'';$('sen').textContent=spi?'Obudź Kirę':'Uśpij Kirę';
-if(Date.now()>trzyma){$('gl').value=j.gl;$('glv').textContent=j.gl+'%'}if(Date.now()>trzR){pokazPoz(j.poz);$('pam').checked=!!j.pam}}catch(e){$('stan').textContent='Brak połączenia z Kirą. Sprawdź, czy jest włączona.'}}
+if(Date.now()>trzyma){$('gl').value=j.gl;$('glv').textContent=j.gl+'%'}if(Date.now()>trzR){pokazPoz(j.poz);$('pam').checked=!!j.pam}}catch(e){$('stan').textContent='Brak połączenia z Kirą. Jeśli jest włączona, naciśnij szybko dwa razy jej przycisk i zeskanuj kod z oka.'}}
 async function rob(p,d){try{await api(p,d);setTimeout(odswiez,250);return true}catch(e){info(e instanceof TypeError?'Brak połączenia z Kirą':e.message);return false}}
 $('mik').onclick=()=>rob('/mikrofon');
 $('sen').onclick=()=>rob('/uspij',{v:spi?0:1});

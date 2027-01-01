@@ -13,7 +13,7 @@
 #include <time.h>
 #include "mbedtls/platform.h"
 
-#define WERSJA "0.9.33 (2026-12-30)"
+#define WERSJA "0.9.37 (2027-01-02)"
 #include "dziennik.h"
 
 // ---------------------------------------------------------------- konfiguracja (NVS)
@@ -24,6 +24,7 @@ volatile bool gPrzyciskKrotki = false, gPrzyciskDlugi = false;
 volatile bool gPrzerwijCalkiem = false;                // uspienie z aplikacji w trakcie rozmowy
 
 #include "twarz.h"
+#include "adres.h"
 #include "dzwiek.h"
 #include "gemini.h"
 #include "siec.h"
@@ -46,14 +47,20 @@ static volatile bool gZagadaj = false;                // polecenie testowe "z": 
 static volatile uint32_t gOstatnioKtos = 0, gOstatniaRozmowa = 0;
 
 static void wejsciaTask(void*) {
-  bool wcis = false, dlugi = false; uint32_t t = 0; int zgodne = 0; bool poprz = false;
+  bool wcis = false, dlugi = false, drugie = false, czeka = false; uint32_t t = 0, tPusc = 0; int zgodne = 0; bool poprz = false;
   for (;;) {
     const bool b = digitalRead(PIN_BTN) == LOW;
     if (b == poprz) { if (zgodne < 3) zgodne++; } else { zgodne = 0; poprz = b; }
     if (zgodne >= 3) {
-      if (b && !wcis) { wcis = true; dlugi = false; t = millis(); }
+      if (b && !wcis) { wcis = true; dlugi = false; t = millis(); drugie = tPusc && t - tPusc < 400; if (drugie) czeka = false; }
       if (b && wcis && !dlugi && millis() - t > 5000) { dlugi = true; gPrzyciskDlugi = true; }
-      if (!b && wcis) { wcis = false; if (!dlugi) gPrzyciskKrotki = true; }
+      if (!b && wcis) {
+        wcis = false;
+        if (dlugi) tPusc = 0;
+        else if (drugie) { tPusc = 0; gAdresPokaz = true; }                            // dwa szybkie nacisniecia: adres i kod QR
+        else { tPusc = millis() | 1; if (gRozmowaTrwa) gPrzyciskKrotki = true; else czeka = true; }   // w rozmowie przerywa od razu, poza nia czeka, czy nie bedzie drugiego
+      }
+      if (czeka && !wcis && millis() - tPusc >= 400) { czeka = false; gPrzyciskKrotki = true; }
     }
     static bool radar = false; static int rZgodne = 0;                                  // zmiana stanu radaru liczy sie po 200 ms
     const bool r = digitalRead(PIN_RADAR) == HIGH;
@@ -214,6 +221,7 @@ static int sWypowiedzi = 0;                           // ile razy w ostatniej ro
 static bool rozmowa(const String& tekst, bool zagaduje = false) {
   static int16_t pcm[1600];                           // 100 ms
   const uint32_t tRozm = millis();
+  if (!zagaduje) gAdresDo = 0;
   gPrzyciskKrotki = false; gPozegnanie = false; sWypowiedzi = 0; sZaraz = false;
   if (!kKlucz.length()) { blad("brak klucza Gemini - przytrzymaj przycisk 5 s i wpisz ustawienia"); return false; }
   const bool kontynuacja = kontekstNaStart();
@@ -364,6 +372,10 @@ static bool rozmowa(const String& tekst, bool zagaduje = false) {
          (unsigned long)gMikMax, (unsigned long)(gRepW / 48), (unsigned long)gPrzerwy, (unsigned long)gTwarzFps, (unsigned long)gTwarzMaxMs, (unsigned)ESP.getFreeHeap());
     if (gOutText.length() > 400 || !gRepW) DBGF("[rozmowa] odpowiedz: %lu ms, %u znakow, prosb o ciag %d, odbior wstrzymywany %lu razy, przerwy %lu, koniec tury %d, zamkniete %d, bufor pelny %d; ostatnie slowa: %s\n", (unsigned long)(gRepW / 48), (unsigned)gOutText.length(), sCzesci, (unsigned long)gWstrzymania, (unsigned long)gPrzerwy, (int)gTurnDone, (int)gClosed, (int)gPelny, gOutText.substring(max(0, (int)gOutText.length() - 160)).c_str());
     gPrzerwy = 0; gTwarzMaxMs = 0; gWstrzymania = 0;
+    if (gOutText.length() < 250 && !(gAdresDo && (int32_t)(gAdresDo - millis()) > 0)) {   // Kira mowi, ze kod jest na ekranie, a nie wywolala funkcji: pokazujemy go mimo to
+      const String o = male(gOutText);
+      if ((o.indexOf("kod qr") >= 0 || o.indexOf("zeskanuj") >= 0 || o.indexOf("adres") >= 0) && (o.indexOf("ekran") >= 0 || o.indexOf("na oku") >= 0 || o.indexOf("moim oku") >= 0)) { DBGF("[adres] zapowiedz bez wywolania funkcji\n"); adresPokaz(); }
+    }
     const bool pytanie = gOutText.lastIndexOf('?') >= 0 && gOutText.lastIndexOf('?') >= (int)gOutText.length() - 6;
     const bool zagadniecie = zagaduje && tura == 0;
     if (!zagadniecie && (gInText.length() || gOutText.length())) sWypowiedzi++;       // Google czasem nie podaje zapisu mowy, choc odpowiada
@@ -413,6 +425,7 @@ static bool wykonajPolecenie(const String& s) {       // port szeregowy i /polec
   else if (s == "v Aoede" || s == "v Kore" || s == "v Puck" || s == "v Charon") { if (gRozmowaTrwa) return false; kGlos = s.substring(2); prefs.putString("glos", kGlos); DBGF("[ustawienia] glos %s\n", kGlos.c_str()); }   // glos Gemini
   else if (s.startsWith("n ")) { gSila = constrain(s.substring(2).toInt(), 0, 3); DBGF("[ekrany] sila wyjsc %d\n", (int)gSila); }
   else if (s == "k") { gTestKresek = !gTestKresek; if (!gTestKresek) gEkranyReset = true; DBGF("[ekrany] test kresek %s\n", gTestKresek ? "WLACZONY" : "wylaczony"); }
+  else if (s == "a") gAdresPokaz = true;              // adres i kod QR na ekranach
   else if (s == "z") gZagadaj = true;                  // zagadnij teraz (test bez radaru)
   else if (s == "o") gEkranyReset = true;                                                                                         // reset ekranow
   else return false;
@@ -503,6 +516,12 @@ static void robotTask(void*) {
   };
   for (;;) {
     otaPotwierdz();
+    if (gAdresPokaz && !gOtaZajete) {
+      gAdresPokaz = false; gPrzyciskKrotki = false;
+      if (!adresPokaz()) { const Mina p = gMina; gTon = 3; gMina = M_SMUTEK; delay(2000); gMina = p; }
+    }
+    if (gAdresDo && (int32_t)(gAdresDo - millis()) <= 0) gAdresDo = 0;
+    if (gAdresDo && gPrzyciskKrotki) { gAdresDo = 0; gPrzyciskKrotki = false; }         // jedno nacisniecie chowa kod
     if (sUstawienia) { String x; polecenieZPortu(x); delay(20); continue; }
     if (gOtaZajete) { gObudzony = false; delay(20); continue; }
     if (gPrzyciskDlugi) { gPrzyciskDlugi = false; gPrzyciskKrotki = false; trybUstawien(); continue; }

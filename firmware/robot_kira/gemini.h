@@ -7,6 +7,7 @@
 #include "mbedtls/base64.h"
 
 volatile bool gSetupDone = false, gTurnDone = false, gGenDone = false, gClosed = false, gGotAudio = false, gSpeechEnded = false, gQuota = false;
+static bool sBezDrugiej = false;             // druga zapowiedz tego samego: bez dzwieku, tekst zostaje w zapisie rozmowy
 volatile bool gOdrzucaj = false;            // dalszy dzwiek tej tury odrzucamy (przerwane przyciskiem)
 volatile bool gPelny = false;               // bufor odpowiedzi przepelniony
 volatile uint32_t gLastAudioMs = 0, gToolMs = 0;
@@ -44,6 +45,7 @@ static const char INSTRUKCJA[] =
   "Głośność zmieniasz funkcją set_volume (0-100). „Głośniej” i „ciszej” oznacza zmianę o 15 względem obecnej. Potwierdź zmianę jednym krótkim zdaniem.\n"
   "WOŁANIE DOMOWNIKÓW: potrafisz zawołać kogoś z domu swoim głośnikiem. Gdy użytkownik prosi, żebyś kogoś zawołała albo przekazała komuś w domu krótką wiadomość na głos, od razu zawołaj tę osobę po imieniu w wołaczu, bardzo głośno, wyraźnie i energicznie, jakbyś wołała przez całe mieszkanie. Wołanie ZAWSZE zaczynaj od powtórzonego imienia z wykrzyknikiem, np. „Aniu! Aniu, chodź, proszę, do pokoju!”; w zwykłej rozmowie nigdy nie zaczynaj zdania w ten sposób. Głośnik sam podgłaśnia wołanie, więc nie zmieniaj wtedy głośności. Nic nie mów przed wołaniem ani nie tłumacz, że wołasz. Imię weź z prośby, z tej rozmowy albo z notatek; gdy prosi o „żonę” czy „syna”, a imienia nie znasz, zawołaj po prostu „Żono!” lub „Synu!” z dopiskiem, kto prosi, albo krótko zapytaj o imię. Nie wiesz, czy ktoś usłyszał: nie udawaj, że odpowiedział. Na prośbę zawołaj jeszcze raz. Słychać Cię tylko w pobliżu, więc nie zastępujesz telefonu ani wezwania pomocy.\n"
   "GODZINY: każdą godzinę, także z wyszukiwarki (seanse, rozkłady, otwarcie sklepów), mów po polsku pełnymi słowami w układzie 24-godzinnym: 20:45 to „dwudziesta czterdzieści pięć”, 9:05 to „dziewiąta zero pięć”. Nie czytaj jej cyfra po cyfrze.\n"
+  "Gdy użytkownik prosi o pokazanie Twojego adresu lub kodu QR albo pyta, jak otworzyć aplikację lub połączyć z Tobą telefon, ZAWSZE wywołaj funkcję show_address, także gdy robiłaś to przed chwilą lub wspominają o tym notatki. Kod znika sam po 15 sekundach, a Ty nie widzisz swoich ekranów, więc nigdy nie mów, że kod lub adres nadal jest widoczny.\n"
   "Nie potrafisz sterować innymi urządzeniami, puszczać muzyki, dzwonić ani wysyłać wiadomości (budzik to przypomnienie: patrz PRZYPOMNIENIA): gdy ktoś o to prosi, powiedz to krótko i życzliwie, nie udawaj, że to robisz.\n"
   "Gdy użytkownik się żegna albo mówi, że to wszystko, pożegnaj się jednym krótkim zdaniem i wywołaj funkcję end_conversation. Pożegnaj się tylko raz.\n"
   "BEZPIECZEŃSTWO: gdy ktoś mówi o zagrożeniu życia lub zdrowia (wypadek, ból w klatce piersiowej, duszność, pożar), od razu powiedz, żeby zadzwonił pod numer 112, i dodaj, że sama nie możesz wezwać pomocy. "
@@ -90,7 +92,8 @@ static bool odbiorWstrzymany() {
   byl = w; return w;
 }
 static void odbierzDzwiek(const String& m) {
-  if (gOdrzucaj || gBezDzwieku || gPelny || !gDec) return;
+  if (!gRepW) sBezDrugiej = false;                    // nowa odpowiedz
+  if (gOdrzucaj || sBezDrugiej || gBezDzwieku || gPelny || !gDec) return;
   int p = m.indexOf("\"data\"");
   while (p >= 0) {
     int s = p + 6;
@@ -153,6 +156,9 @@ static void funkcje(JsonDocument& doc) {
         w = String("robot prowadzi opowieść dalej, zostało około ") + gOpowMin + " minut. Mów od razu dalej od miejsca przerwania, bez wstępu, bez powtarzania i bez pytań. Ostatnie słowa, które słyszał użytkownik: „" + sOpowTekst.substring(max(0, (int)sOpowTekst.lastIndexOf(' ', max(0, (int)sOpowTekst.length() - 160)))) + "”";
       }
     }
+    else if (!strcmp(n, "show_address")) { ok = adresPokaz();
+      if (ok && gRepW / 48 > 1500 && gInText.length() < 90) { sBezDrugiej = true; DBGF("[adres] zapowiedz juz byla, druga pomijam\n"); }   // model zapowiada kod przed wywolaniem funkcji i czasem drugi raz po nim
+      w = ok ? "kod QR jest przez 15 sekund na Twoim oku, a adres na ustach. Jeśli już o tym powiedziałaś, nie mów nic więcej; jeśli nie, powiedz tylko jedno krótkie zdanie, żeby zeskanować go telefonem z tej samej sieci Wi-Fi. Nie czytaj adresu. Kod zaraz sam zniknie: przy każdej następnej prośbie wywołaj show_address od nowa" : "nie udało się pokazać adresu"; }
     else if (!strcmp(n, "end_conversation")) { gPozegnanie = true; w = "rozmowa zakończy się po Twojej wypowiedzi; jeśli już się pożegnałaś, nie mów nic więcej"; }
     else { ok = false; w = "nie ma takiej funkcji"; }
     DBGF("[funkcja] %s -> %s\n", n, w.c_str());
@@ -230,6 +236,7 @@ static bool wyslijUstawienia(const char* model) {
   if (poz >= 1) { JsonObject f = fd.add<JsonObject>(); f["name"] = "long_story"; f["description"] = "Rozpoczyna dlugie opowiadanie (bajka, historia, wyklad) trwajace co najmniej 3 minuty."; JsonObject p = f["parameters"].to<JsonObject>(); p["type"] = "OBJECT"; JsonObject q = p["properties"].to<JsonObject>();
     q["minutes"]["type"] = "INTEGER"; q["minutes"]["description"] = "Ile minut, od 3 do 30"; q["topic"]["type"] = "STRING"; q["topic"]["description"] = "O czym, z zyczeniami uzytkownika"; p["required"][0] = "minutes"; }
   if (poz >= 1 && !gPrzAkt && sOpowZostaloS > 0) { JsonObject f = fd.add<JsonObject>(); f["name"] = "continue_story"; f["description"] = "Wznawia przerwana opowiesc od miejsca przerwania, gdy uzytkownik chce ciag dalszy."; f["parameters"]["type"] = "OBJECT"; f["parameters"]["properties"].to<JsonObject>(); }
+  if (!gPrzAkt) { JsonObject f = fd.add<JsonObject>(); f["name"] = "show_address"; f["description"] = "Pokazuje na ekranach robota kod QR i adres aplikacji, zeby polaczyc telefon z robotem."; f["parameters"]["type"] = "OBJECT"; f["parameters"]["properties"].to<JsonObject>(); }
   { JsonObject f = fd.add<JsonObject>(); f["name"] = "end_conversation"; f["description"] = "Konczy rozmowe, gdy uzytkownik sie zegna lub mowi, ze to wszystko."; f["parameters"]["type"] = "OBJECT"; f["parameters"]["properties"].to<JsonObject>(); }
   if (strstr(model, "2.5")) { JsonObject g = s["tools"].add<JsonObject>(); g["googleSearch"].to<JsonObject>(); }   // w tescie modulu: na darmowym kluczu dziala tylko z 2.5
   String o; serializeJson(d, o);
