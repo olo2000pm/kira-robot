@@ -28,4 +28,5 @@ Zachowują własne licencje i nie obejmują ich licencje powyżej:
 
 - `firmware/robot_kira/zegar_obrazy.h`: cyfry i napisy z kroju Montserrat Bold, SIL Open Font License 1.1
 - `firmware/robot_kira/google_roots.h`: publiczne certyfikaty główne Google Trust Services i GlobalSign
-- biblioteki pobierane osobno: ArduinoJson (MIT), Arduino core dla ESP32 i ESP-IDF, esp-sr z modelem „Hey Kira” (licencja Espressif)
+- `firmware/model_hey_kira`: modele Espressif esp-sr, licencja [ESPRESSIF MIT](firmware/model_hey_kira/LICENSE), tylko na układy Espressif
+- biblioteki pobierane osobno: ArduinoJson (MIT), Arduino core dla ESP32 i ESP-IDF, esp-sr (licencja Espressif)

@@ -11,3 +11,4 @@ fp-info-cache
 *.bak
 .DS_Store
 Thumbs.db
+!firmware/model_hey_kira/srmodels_heykira.bin

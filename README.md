@@ -21,6 +21,7 @@ Mały robot z dwojgiem animowanych oczu i ustami na trzech okrągłych ekranach.
 | Folder | Co w nim jest |
 |---|---|
 | `firmware/robot_kira` | program (Arduino, ESP32-S3), wersja 0.9.33 |
+| `firmware/model_hey_kira` | model słowa budzącego „Hey Kira” (Espressif) |
 | `firmware/narzedzia` | podgląd aplikacji bez robota, obsługa portu szeregowego, wgrywanie przez Wi-Fi |
 | `pcb` | płytka „Alexa” REV 1.2 w KiCad 8, 2 warstwy, 90 × 66 mm |
 | `pcb/produkcja` | pliki Gerber do zamówienia i lista elementów (BOM) |
@@ -51,7 +52,7 @@ arduino-cli compile --fqbn "<FQBN jak wyżej>" --output-dir build firmware/robot
 
 ### Model „Hey Kira”
 
-Modelu nie ma w repozytorium. To `wn9_heykira_tts3` z projektu [espressif/esp-sr](https://github.com/espressif/esp-sr), na licencji Espressif (tylko układy Espressif). Spakuj skryptem `pack_model.py` z esp-sr modele `wn9_heykira_tts3`, `mn7_en`, `vadnet1_medium` i folder `fst`, a wynik wgraj pod adres `0xC10000`. Przed użyciem komercyjnym esp-sr wymaga upewnienia się co do praw do słowa budzącego.
+Gotowa paczka: [`firmware/model_hey_kira/srmodels_heykira.bin`](firmware/model_hey_kira), adres `0xC10000`. Modele pochodzą z projektu [espressif/esp-sr](https://github.com/espressif/esp-sr) i mają licencję Espressif (tylko układy Espressif). Przed użyciem komercyjnym esp-sr wymaga upewnienia się co do praw do słowa budzącego.
 
 ### Pierwsze wgranie przez USB
 
@@ -61,7 +62,7 @@ Modelu nie ma w repozytorium. To `wn9_heykira_tts3` z projektu [espressif/esp-sr
 | tablica partycji | `0x8000` |
 | boot_app0 | `0xe000` |
 | program | `0x10000` |
-| paczka modeli | `0xC10000` |
+| `srmodels_heykira.bin` | `0xC10000` |
 
 ## Pierwsze uruchomienie
 
